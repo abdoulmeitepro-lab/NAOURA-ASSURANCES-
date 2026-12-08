@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NAOURA ASSURANCES</title>
+<meta name="claude:search" content="Site vitrine d'un courtier en assurances ivoirien, en bleu nuit et cyan. On y parcourt les produits IARDT et vie en cartes filtrables, des compteurs de clients par branche, les actualités et partenariats, la FAQ et un formulaire de rendez-vous.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="NAOURA ASSURANCES S.A, courtier en assurances agréé en Côte d'Ivoire : IARD, santé, automobile, vie, retraite. Siège à Cocody Saint-Jean, Abidjan.">
+<meta name="description" content="NAOURA ASSURANCES S.A, courtier en assurances agréé, titulaire d'un agrément santé, en Côte d'Ivoire : IARDT, santé, automobile, vie, retraite. Siège à Cocody Saint-Jean, Abidjan.">
 <link rel="icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +132,7 @@ p{margin:0}
 .client{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.92rem;white-space:nowrap}
 .client i{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:700;color:var(--ink)}
 
-/* Plans IARD / VIE */
+/* Plans IARDT / VIE */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .plan-img{position:relative;aspect-ratio:16/9;max-width:100%}
@@ -183,12 +184,13 @@ p{margin:0}
 @media (max-width:860px){.claim{grid-template-columns:1fr}.claim-intro{position:static}}
 
 /* Témoignage */
-.quote{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center;background:var(--surface);border-radius:24px;padding:clamp(24px,5vw,56px)}
+.quote{display:grid;justify-items:center;text-align:center;max-width:920px;margin-inline:auto!important;background:var(--surface);border-radius:24px;padding:clamp(32px,6vw,72px) clamp(24px,6vw,80px);position:relative;overflow:hidden}
+.quote::before{content:"\201C";position:absolute;top:-.18em;left:50%;translate:-50% 0;font-size:12rem;line-height:1;font-weight:700;color:var(--accent);opacity:.16;pointer-events:none}
 .quote blockquote{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.35;color:var(--ink);font-weight:500;letter-spacing:-.01em}
 .quote cite{display:block;margin-top:20px;font-style:normal;color:var(--muted)}
 .quote cite b{color:var(--ink);display:block}
 .quote img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:320px;justify-self:end}
-@media (max-width:760px){.quote{grid-template-columns:1fr}.quote img{justify-self:start;max-width:220px}}
+.quote cite::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--accent);margin:0 auto 14px}
 
 /* Actualités */
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -198,6 +200,134 @@ p{margin:0}
 .post time{font-size:.85rem;color:var(--muted)}
 .post h3{font-size:1.12rem}
 @media (max-width:860px){.posts{grid-template-columns:1fr}}
+
+
+
+/* Héros : diaporama (accueil + CGECI) */
+.hero-frame>img.hs{z-index:0;opacity:0;object-position:var(--op,center 35%);transition:opacity 1.2s ease,scale 8s linear}
+.hero-frame>img.hs.on{opacity:1;scale:1.2}
+.hero-frame::after{z-index:1;transition:opacity 1s}
+.hero-frame::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1s;background:linear-gradient(270deg,rgba(0,0,81,.88) 0%,rgba(0,0,81,.6) 45%,rgba(0,0,81,0) 78%)}
+.hero-frame.news::before{opacity:1}
+.hero-frame.news::after{opacity:0}
+.hero-copies{position:relative;z-index:2;display:grid;width:100%}
+.hero-copies>.hero-copy{grid-area:1/1;transition:opacity .7s,translate .7s;align-self:end}
+.hero-copy.off{opacity:0;translate:0 24px;pointer-events:none}
+.hc-news{justify-self:end}
+.hero-copy .hh{color:#fff;font-size:clamp(1.8rem,4vw,3rem)}
+.hero-frame.news .hero-badge{opacity:0;transition:opacity .6s}
+.hero-badge{transition:opacity .6s}
+.hero-nav{position:absolute;z-index:3;right:24px;bottom:24px;display:flex;gap:8px}
+.hero-nav button{width:36px;height:24px;border:0;padding:10px 0;background:none;cursor:pointer}
+.hero-nav button i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
+.hero-nav button i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.hero-nav button.done i::after{transform:scaleX(1)}
+.hero-nav button.on i::after{animation:hsProg var(--dur,6s) linear forwards}
+.hero-frame.paused .hero-nav button.on i::after{animation-play-state:paused}
+.hero-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+@keyframes hsProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:640px){.hero-frame>img.hs{object-position:var(--opm,var(--op,center 35%))}.hero-frame.news::before{background:linear-gradient(0deg,rgba(0,0,81,.92) 0%,rgba(0,0,81,.72) 50%,rgba(0,0,81,.2) 100%)}.hc-news{justify-self:stretch}.hero-nav{top:18px;left:18px;right:auto;bottom:auto}}
+
+/* Clients en chiffres */
+.ccount{background:var(--foot);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.ccount::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(0,177,239,.38),transparent 62%)}
+.cc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cc-total{display:grid;gap:18px;align-content:start}
+.cc-total h2{color:#fff}
+.cc-big b{display:block;font-size:clamp(3.4rem,8vw,6.2rem);font-weight:700;letter-spacing:-.05em;line-height:1;color:#00b1ef;font-variant-numeric:tabular-nums}
+.cc-big span{display:block;margin-top:8px;color:#c9cdf0}
+.cc-note{font-size:.85rem;color:#c9cdf0;border:1px dashed rgba(255,255,255,.3);border-radius:10px;padding:8px 12px;justify-self:start}
+.cc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cc-item{display:grid;grid-template-columns:46px 1fr;gap:6px 14px;align-items:center;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .3s,transform .35s,border-color .3s}
+.cc-item:hover{background:rgba(255,255,255,.1);border-color:rgba(0,177,239,.6);transform:translateY(-4px)}
+.cc-item .ic{width:46px;height:46px;border-radius:13px;background:rgba(0,177,239,.18);color:#7fdcff;display:grid;place-items:center;grid-row:span 2}
+.cc-item .ic svg{width:24px;height:24px}
+.cc-item b{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.cc-item span{font-size:.92rem;color:#c9cdf0}
+.cc-item .bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.cc-item .bar>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#00b1ef,#7fdcff);transform-origin:0 50%;transform:scaleX(var(--w,1));transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .35s}
+.anim .cc-item:not(.in) .bar>i{transform:scaleX(0)}
+.anim .cc-item:not(.in) .ic svg{opacity:0}
+.anim .cc-item.in .ic svg{animation:icIn .9s cubic-bezier(.3,1.5,.5,1) .3s backwards}
+@media (max-width:900px){.cc-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.cc-list{grid-template-columns:1fr}}
+
+/* Produits : grille de cartes */
+.fam-intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(18px,4vw,56px);align-items:start;padding:8px 0 34px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.fam-intro h2 .big{color:var(--accent)}
+.fam-intro h2 small{display:block;font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
+.fam-intro p{color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--accent)}
+.pc-vis{position:relative;aspect-ratio:16/10;overflow:hidden;color:#fff;background:linear-gradient(135deg,#000051 0%,#06306f 55%,#00b1ef 130%)}
+.pc-vis.v-vie{background:linear-gradient(135deg,#00b1ef -10%,#0077c8 45%,#000051 120%)}
+.pc-vis::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:16px 16px;mask-image:linear-gradient(115deg,transparent 30%,#000)}
+.pc-vis img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pc-big{position:absolute;right:-6%;bottom:-16%;width:62%;opacity:.22;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.pc-big svg{width:100%;height:auto;stroke-width:1.1}
+.pc-ic{position:absolute;left:20px;bottom:20px;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1}
+.pc-ic svg{width:28px;height:28px}
+.pc-tag{position:absolute;left:20px;top:18px;z-index:1;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#000051;padding:5px 11px;border-radius:999px}
+.pcard:hover .pc-vis img{transform:scale(1.06)}
+.pc-body{padding:22px 22px 24px;display:grid;gap:10px;flex:1;align-content:start}
+.pc-body h3{font-size:1.18rem;transition:color .25s}
+.pcard:hover .pc-body h3{color:var(--accent)}
+.pc-body p{color:var(--muted);font-size:.95rem}
+.pc-body .link-arrow{margin-top:auto;padding-top:6px}
+.pc-body .link-arrow::after{content:"→";transition:transform .3s}
+.pcard:hover .link-arrow::after{transform:translateX(5px)}
+@media (max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}.fam-intro{grid-template-columns:1fr}}
+
+/* Fiche produit (fenêtre) */
+.pd{border:0;padding:0;border-radius:24px;width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 40px);background:var(--card);color:var(--text);box-shadow:0 40px 90px -30px rgba(0,0,40,.6)}
+.pd::backdrop{background:rgba(0,0,40,.55);backdrop-filter:blur(4px)}
+.pd[open]{animation:pdIn .5s cubic-bezier(.2,.8,.2,1)}
+.pd[open]::backdrop{animation:fadeIn .4s}
+@keyframes pdIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.pd .pc-vis{aspect-ratio:auto;height:180px}
+.pd .pc-big{width:34%;bottom:-30%;right:4%}
+.pd-x{position:absolute;right:16px;top:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000051;font-size:1.5rem;line-height:1;cursor:pointer;transition:transform .3s}
+.pd-x:hover{transform:rotate(90deg)}
+.pd-body{padding:28px clamp(20px,4vw,40px) 34px;display:grid;gap:14px}
+.pd-body h2{font-size:clamp(1.5rem,3vw,2rem)}
+.pd-body .mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* Actualités : filtres et couvertures */
+.nfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.nfilter button{font:600 .9rem var(--f-sans);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.nfilter button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.nfilter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nfilter button small{opacity:.7;margin-left:4px}
+.nempty{padding:40px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.post .cat,.article .cat{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.post .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cover{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#000051,#06306f 60%,#00b1ef 140%);display:grid;align-content:end;padding:20px;transition:transform .4s}
+.cover.c-partenariat{background:linear-gradient(135deg,#00b1ef -20%,#0077c8 40%,#000051 120%)}
+.cover.c-dons{background:linear-gradient(135deg,#0f7a8a,#000051 120%)}
+.cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.4px);background-size:16px 16px;mask-image:linear-gradient(115deg,transparent 35%,#000)}
+.cover .pc-big{opacity:.2}
+.cover b{position:relative;z-index:1;font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.2;max-width:80%}
+.cover small{position:relative;z-index:1;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.post:hover .cover{transform:scale(1.02)}
+.article .cover{aspect-ratio:16/8;border-radius:18px}
+.article h2{font-size:clamp(1.3rem,2.4vw,1.65rem);margin-top:14px}
+.article ul{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+.article .lede{font-size:1.18rem;color:var(--ink);font-weight:500}
+.gallery{columns:3 200px;column-gap:12px}
+.gallery button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 12px;break-inside:avoid;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.gallery img{aspect-ratio:auto!important;height:auto;border-radius:14px!important;transition:transform .5s,filter .3s}
+.gallery button:hover img{transform:scale(1.04);filter:brightness(1.06)}
+.credit{font-size:.85rem;color:var(--muted)}
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
+.lb::backdrop{background:rgba(0,0,30,.9)}
+.lb[open]{display:grid;place-items:center;animation:fadeIn .3s}
+.lb img{max-width:min(92vw,1280px);max-height:82dvh;border-radius:12px;box-shadow:0 30px 80px -20px #000}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000051;font-size:1.5rem;cursor:pointer}
+.lb .lb-x{top:18px;right:18px}.lb .lb-p{left:18px;top:50%;translate:0 -50%}.lb .lb-n{right:18px;top:50%;translate:0 -50%}
+.lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
+.gal-empty{padding:22px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:.95rem;text-align:center}
 
 /* Bandeau d'appel */
 .cta{background:var(--band);padding-block:clamp(48px,7vw,88px)}
@@ -358,15 +488,16 @@ html{interpolate-size:allow-keywords}
 .anim [data-r="words"]:not(.in) .w>span{transform:translateY(110%)}
 
 /* Icônes qui se dessinent */
-.ic svg [pathLength]{stroke-dasharray:100 100;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.6,.1,.2,1) .3s}
-.anim [data-r]:not(.in) .ic svg [pathLength]{stroke-dashoffset:100}
-.anim .family.enter .ic svg [pathLength]{animation:draw 1.2s cubic-bezier(.6,.1,.2,1) backwards;animation-delay:calc(var(--i,0)*60ms + .25s)}
-@keyframes draw{from{stroke-dashoffset:100}}
+.anim [data-r].in .ic svg{animation:icIn .9s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*60ms + .3s)}
+.anim .family.enter .ic svg{animation:icIn .9s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*60ms + .25s)}
+@keyframes icIn{from{opacity:0;transform:scale(.2) rotate(-35deg)}}
 
 /* Héros */
 .hero-frame>img{scale:1.12;animation:heroIn 1.9s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes heroIn{from{scale:1.32;filter:brightness(.55)}}
 .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-copy.again>*{animation:rise2 .8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes rise2{from{opacity:0;transform:translateY(28px)}}
 .hero-copy>:nth-child(1){animation-delay:.15s}
 .hero-copy>:nth-child(3){animation-delay:.75s}
 .hero-copy>:nth-child(4){animation-delay:.9s}
@@ -410,7 +541,6 @@ html{interpolate-size:allow-keywords}
 .ilist li{transition:transform .35s,border-color .3s,box-shadow .35s}
 .ilist li:hover{transform:translateX(6px);border-color:var(--accent);box-shadow:var(--shadow)}
 .ilist .ic,.c3d-card .ic{transition:transform .45s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
-.ilist li:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:#fff}
 .member,.office,.post{transition:transform .4s,box-shadow .4s}
 .member:hover,.office:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .post:hover{transform:translateY(-4px)}
@@ -440,7 +570,7 @@ html{interpolate-size:allow-keywords}
 .quote img{transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
 .cta-card img{animation:float 7s ease-in-out infinite}
 
-/* Onglets IARD / VIE avec pastille glissante */
+/* Onglets avec pastille glissante */
 .tabs{position:relative}
 .tabs .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--accent);box-shadow:0 8px 20px -8px var(--accent);transition:transform .55s cubic-bezier(.3,1.25,.4,1),width .55s cubic-bezier(.3,1.25,.4,1)}
 .tabs button{position:relative;z-index:1;transition:color .3s}
@@ -448,6 +578,11 @@ html{interpolate-size:allow-keywords}
 .family.enter .family-intro{animation:slideIn .75s cubic-bezier(.2,.7,.2,1) backwards}
 .family.enter .family-intro img{animation:imgIn 1.1s cubic-bezier(.7,0,.2,1) .15s backwards}
 .family.enter .acc>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms + .1s)}
+.pgrid.enter>.pcard{animation:cardIn .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms + .05s)}
+.fam-intro.enter>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}.fam-intro.enter>*+*{animation-delay:.1s}
+.anim .pgrid.enter .pc-ic svg{animation:icIn .9s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*70ms + .35s)}
+.posts.enter>.post{animation:cardIn .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(36px) scale(.97)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-40px)}}
 @keyframes imgIn{from{clip-path:inset(0 100% 0 0)}}
 
@@ -485,7 +620,7 @@ html{interpolate-size:allow-keywords}
 /* Réglage « réduire les animations » : on garde les fondus, sans déplacement ni parallaxe */
 .calm [data-r]:not(.in){transform:none!important}
 .calm .split .w>span,.calm .hero-copy h1 .w>span{transform:none!important;animation-name:fadeIn!important}
-.calm .hero-copy>*,.calm .family.enter .acc>*,.calm .family.enter .family-intro,.calm .bio:not([hidden]){animation-name:fadeIn!important}
+.calm .pgrid.enter>.pcard,.calm .fam-intro.enter>*,.calm .posts.enter>.post,.calm .pd[open],.calm .hero-copy>*,.calm .family.enter .acc>*,.calm .family.enter .family-intro,.calm .bio:not([hidden]){animation-name:fadeIn!important}
 .calm .hero-frame>img{animation:none}
 .calm .hero-badge,.calm .cta-card img{animation:fadeIn .8s backwards}
 .calm .stats-band::before,.calm .stats-band::after{animation:none}
@@ -525,10 +660,12 @@ html.calm{scroll-behavior:auto}
 <!-- ============ ACCUEIL ============ -->
 <section data-view="accueil" class="on">
   <div class="wrap hero">
-    <div class="hero-frame">
-      <img src="images/hero.jpg" alt="Une famille réunie sur un canapé, les parents forment un toit avec leurs bras" width="1600" height="882">
-      <div class="hero-badge b1" aria-hidden="true"><span class="pulse"></span><div><b>Courtier agréé</b><small>F157/MEF · depuis 2018</small></div></div>
+    <div class="hero-frame" id="hero">
+      <img class="hs on" src="images/hero.jpg" alt="Une famille réunie sur un canapé, les parents forment un toit avec leurs bras" width="1600" height="882">
+      <img class="hs" src="images/cgeci-01.jpg" alt="M. Mamadou MEITE, Directeur Général de NAOURA ASSURANCES, au CGECI Business Meet" width="1280" height="853" style="--op:center 22%;--opm:24% 20%">
+      <div class="hero-badge b1" aria-hidden="true"><span class="pulse"></span><div><b>Double agrément</b><small>Courtage · Santé</small></div></div>
       <div class="hero-badge b2" aria-hidden="true"><b>14</b><small>compagnies<br>comparées pour vous</small></div>
+      <div class="hero-copies">
       <div class="hero-copy">
         <span class="eyebrow">Courtier en assurances agréé · Côte d'Ivoire</span>
         <h1>Le bon contrat, chez la bonne compagnie, au juste prix.</h1>
@@ -537,53 +674,26 @@ html.calm{scroll-behavior:auto}
           <a class="btn btn-primary" href="#rendez-vous">Prendre rendez-vous gratuit</a>
           <a class="btn btn-ghost" href="#services">Voir nos produits</a>
         </div>
-        <div class="hero-facts"><span>Agréé depuis 2018</span><span>14 compagnies partenaires</span><span>Abidjan · Korhogo · Kani</span></div>
+        <div class="hero-facts"><span>Agréé courtier et santé</span><span>14 compagnies partenaires</span><span>Abidjan · Korhogo · Kani</span></div>
       </div>
+      <div class="hero-copy hc-news" inert>
+        <span class="eyebrow">Actualité · 3 décembre 2026</span>
+        <h2 class="hh">NAOURA intègre la CGECI, le plus haut patronat des entreprises ivoiriennes</h2>
+        <p>Lors du CGECI Business Meet, à la Maison de l'Entreprise au Plateau, NAOURA ASSURANCES S.A a rejoint la Confédération Générale des Entreprises de Côte d'Ivoire.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#naoura-rejoint-la-cgeci">Lire l'article</a>
+          <a class="btn btn-ghost" href="#naoura-rejoint-la-cgeci">Voir les photos</a>
+        </div>
+      </div>
+      </div>
+      <div class="hero-nav" id="hero-nav" aria-label="Choisir l'image du bandeau"></div>
     </div>
   </div>
 
-  <section class="band" aria-labelledby="t-partners" style="padding-bottom:28px">
+  <section class="band" aria-labelledby="t-partners">
     <div class="marquee-block">
       <div class="wrap marquee-title"><h2 id="t-partners" class="caps">Les compagnies partenaires</h2></div>
       <div class="marquee"><div class="track" id="partners" style="--dur:50s"></div></div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="t-clients" style="padding-top:28px">
-    <div class="marquee-block">
-      <div class="wrap marquee-title"><h2 id="t-clients" class="caps">Ils nous font confiance</h2></div>
-      <div class="marquee"><div class="track" id="clients-a" style="--dur:70s"></div></div>
-      <div class="marquee"><div class="track rev" id="clients-b" style="--dur:62s"></div></div>
-    </div>
-  </section>
-
-  <section class="band tint" aria-labelledby="t-plans">
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">Nos produits</span>
-        <h2 id="t-plans" class="caps">Plans d'assurance adaptés à vos besoins</h2>
-        <p class="lead">Deux grandes familles pour protéger vos biens, votre activité et les personnes qui comptent pour vous.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <div class="plan-img"><img src="images/start.jpg" alt="Signature d'un contrat d'assurance" loading="lazy"><span class="plan-tag">IARD</span></div>
-          <div class="plan-body">
-            <h3>Assurances de biens et de responsabilité</h3>
-            <p>Incendies, Accidents et Risques Divers : protégez vos véhicules, vos locaux, vos équipements et votre activité contre les risques du quotidien.</p>
-            <div class="chips" data-chips="iard"></div>
-            <div class="plan-foot"><a class="btn btn-primary" href="#services" data-tab="iard">Découvrir les produits IARD</a></div>
-          </div>
-        </article>
-        <article class="plan">
-          <div class="plan-img"><img src="images/expert.jpg" alt="Une conseillère reçoit un couple pour parler de leur avenir" loading="lazy"><span class="plan-tag">VIE</span></div>
-          <div class="plan-body">
-            <h3>Assurances de personnes</h3>
-            <p>Garantissez l'avenir de vos proches, les études de vos enfants, votre retraite et les indemnités de fin de carrière de vos salariés.</p>
-            <div class="chips" data-chips="vie"></div>
-            <div class="plan-foot"><a class="btn btn-primary" href="#services" data-tab="vie">Découvrir les produits VIE</a></div>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -591,11 +701,24 @@ html.calm{scroll-behavior:auto}
     <div class="wrap">
       <h2 id="t-stats">Un courtier de confiance, prouvé par les faits</h2>
       <div class="stats">
-        <div class="stat"><b data-count="2018">2018</b><span>Année d'agrément par le Ministère de l'Économie et des Finances</span></div>
+        <div class="stat"><b data-count="2018" data-from="1978">2018</b><span>Année d'agrément par le Ministère de l'Économie et des Finances</span></div>
         <div class="stat"><b data-count="14">14</b><span>Compagnies d'assurance partenaires</span></div>
         <div class="stat"><b data-count="26" data-suffix="+">26+</b><span>Entreprises et collectivités clientes</span></div>
         <div class="stat"><b data-count="3">3</b><span>Bureaux : Abidjan, Korhogo et Kani</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band ccount" aria-labelledby="t-clients">
+    <div class="wrap cc-grid">
+      <div class="cc-total">
+        <span class="eyebrow">Nos clients en chiffres</span>
+        <h2 id="t-clients">Ils nous confient leurs risques</h2>
+        <div class="cc-big"><b id="cc-total" data-count="0" data-fmt>0</b><span>assurés accompagnés, toutes branches confondues</span></div>
+        <p class="cc-note" id="cc-note" hidden>Chiffres provisoires, en cours de validation.</p>
+        <div><a class="btn btn-primary" href="#rendez-vous">Rejoindre nos clients</a></div>
+      </div>
+      <div class="cc-list" id="cc-list"></div>
     </div>
   </section>
 
@@ -616,45 +739,6 @@ html.calm{scroll-behavior:auto}
     </div>
   </section>
 
-  <section class="band tint" aria-labelledby="t-claim">
-    <div class="wrap claim">
-      <div class="claim-intro">
-        <span class="eyebrow">En cas de sinistre</span>
-        <h2 id="t-claim">Un sinistre ? Nous défendons vos intérêts auprès de la compagnie.</h2>
-        <p class="lead">En tant que courtier, nous sommes votre mandataire : nous montons le dossier avec vous et suivons son traitement jusqu'à l'indemnisation.</p>
-        <p class="note"><b>Délai à retenir :</b> déclarez tout sinistre dans les 5 jours (48 h pour la mortalité du bétail, délai prévu au contrat pour le vol).</p>
-        <div><a class="btn btn-primary" href="#contact">Déclarer un sinistre</a></div>
-      </div>
-      <ol class="steps">
-        <li><span class="n">01.</span><div><h3>Protégez et sécurisez</h3><p>Prenez immédiatement les mesures nécessaires pour sauvegarder les biens et limiter les dommages. Prévenez les autorités compétentes si nécessaire (police, gendarmerie, pompiers).</p></div></li>
-        <li><span class="n">02.</span><div><h3>Prévenez-nous rapidement</h3><p>Appelez-nous ou passez au bureau. Nous vous indiquons les pièces à réunir et faisons la déclaration avec vous, par lettre recommandée ou contre récépissé pour en garder la preuve.</p></div></li>
-        <li><span class="n">03.</span><div><h3>Nous suivons votre dossier</h3><p>Nous transmettons le dossier complet à la compagnie, suivons l'expertise et défendons vos droits au regard des garanties de votre contrat.</p></div></li>
-        <li><span class="n">04.</span><div><h3>Vous êtes indemnisé</h3><p>Nous veillons au respect des engagements de l'assureur jusqu'au versement de l'indemnité.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" aria-label="Témoignage client">
-    <div class="wrap">
-      <figure class="quote" style="margin:0">
-        <div>
-          <blockquote>« Choisir NAOURA ASSURANCES a été la meilleure décision pour ma famille. Le processus a été simple, et leur soutien a été exceptionnel en période difficile. »</blockquote>
-          <cite><b>Abdoulaye M.</b>Client satisfait</cite>
-        </div>
-        <img src="images/testimonial.jpg" alt="Portrait d'Abdoulaye M." loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <section class="band tint" aria-labelledby="t-news">
-    <div class="wrap">
-      <div class="sec-head" style="grid-template-columns:1fr auto;align-items:end">
-        <h2 id="t-news">Aperçus et mises à jour</h2>
-        <a class="link-arrow" href="#actualites">Toutes les actualités</a>
-      </div>
-      <div class="posts" data-posts="3"></div>
-    </div>
-  </section>
 </section>
 
 <!-- ============ À PROPOS ============ -->
@@ -670,13 +754,14 @@ html.calm{scroll-behavior:auto}
       <div class="who-text">
         <span class="eyebrow">Qui sommes-nous ?</span>
         <h2 id="t-who">NAOURA ASSURANCES S.A</h2>
-        <p><strong>NAOURA ASSURANCES S.A</strong> est une société de courtage en assurances agréée par le Ministère de l'Économie et des Finances sous le numéro d'agrément <strong>F157/MEF/DGTCP/DA-DEMO</strong> du 31 mai 2018.</p>
+        <p><strong>NAOURA ASSURANCES S.A</strong> est une société de courtage en assurances agréée par le Ministère de l'Économie et des Finances sous le numéro d'agrément <strong>F157/MEF/DGTCP/DA-DEMO</strong> du 31 mai 2018. Elle est également titulaire d'un <strong>agrément santé</strong>.</p>
         <p><strong>NAOURA ASSURANCES S.A</strong> se présente comme un vrai intermédiaire indépendant sur le marché de l'assurance en Côte d'Ivoire.</p>
         <p><strong>NAOURA ASSURANCES est une Société Anonyme (S.A) avec Conseil d'Administration</strong> au capital social de <strong>cent millions de francs CFA (100 000 000 F CFA)</strong>.</p>
         <p>Son Administrateur Général, <strong>Monsieur MAMADOU MEITE</strong>, est diplômé en biochimie de l'université d'Abidjan Cocody. Passionné par le métier de la vente, il se spécialise en Marketing Management au groupe IFPG. Depuis une dizaine d'années, il travaille chez plusieurs courtiers en assurances où il gravit les échelons pour finir <strong>Directeur Commercial &amp; Marketing</strong>.</p>
         <p>Fort de ces différentes expériences, il crée avec ses associés <strong>NAOURA ASSURANCES S.A</strong> pour aborder de nouveaux défis, apporter sa contribution à l'amélioration de l'image de l'assurance et participer ainsi à la construction d'une Côte d'Ivoire émergente.</p>
         <div class="facts">
           <div class="fact"><b>F157/MEF/DGTCP/DA-DEMO</b><span>Agrément du 31 mai 2018</span></div>
+          <div class="fact"><b>Agrément santé</b><span>En complément du courtage</span></div>
           <div class="fact"><b>100 000 000 F CFA</b><span>Capital social</span></div>
           <div class="fact"><b>S.A avec CA</b><span>Forme juridique</span></div>
         </div>
@@ -719,31 +804,19 @@ html.calm{scroll-behavior:auto}
   <div class="page-hero"><div class="wrap">
     <p class="crumb"><a href="#accueil">Accueil</a> / Nos produits</p>
     <h1 class="caps">Plans d'assurance adaptés à vos besoins</h1>
-    <p class="lead">Choisissez une famille de produits, puis touchez un risque pour lire sa description.</p>
+    <p class="lead">Filtrez par famille, puis ouvrez une carte pour lire le détail de la garantie et demander un devis.</p>
   </div></div>
   <section class="band">
     <div class="wrap">
       <div class="tabs" role="tablist" aria-label="Familles de produits">
         <span class="ind" aria-hidden="true"></span>
-        <button role="tab" id="tab-iard" aria-controls="fam-iard" aria-selected="true">Produits IARD</button>
-        <button role="tab" id="tab-vie" aria-controls="fam-vie" aria-selected="false">Produits VIE</button>
+        <button role="tab" id="tab-all" aria-controls="pgrid" aria-selected="true">Tous les produits</button>
+        <button role="tab" id="tab-iard" aria-controls="pgrid" aria-selected="false">IARDT</button>
+        <button role="tab" id="tab-vie" aria-controls="pgrid" aria-selected="false">VIE</button>
       </div>
-      <div class="family" id="fam-iard" role="tabpanel" aria-labelledby="tab-iard">
-        <div class="family-intro">
-          <h2><span class="big">IARD</span></h2>
-          <p>Le sigle IARD, peu connu de tous, qu'on retrouve dans le secteur de l'assurance désigne une famille spécifique d'assurance : il est l'acronyme d'<b>Incendies, Accidents et Risques Divers</b>. En effet, les produits IARD permettent de protéger vos biens contre les risques du quotidien. Ils sont ainsi indispensables pour protéger les locaux, les équipements, les stocks ou véhicules contre les accidents ou les risques inhérents à l'activité. Nos produits IARD comportent entre autres :</p>
-          <img src="images/start.jpg" alt="Signature d'un contrat d'assurance" loading="lazy">
-        </div>
-        <div class="acc" data-acc="iard"></div>
-      </div>
-      <div class="family" id="fam-vie" role="tabpanel" aria-labelledby="tab-vie" hidden>
-        <div class="family-intro">
-          <h2><span class="big">VIE</span></h2>
-          <p>Les produits d'assurance vie sont les produits les plus connus par tous dans le secteur de l'assurance. Ils sont aussi appelés les <b>assurances de personnes</b>. Les assurances de personnes, par opposition aux assurances de biens (IARD), ont pour objet de garantir collectivement ou individuellement la personne humaine. Elles couvrent des personnes physiques contre les accidents corporels, l'invalidité, la maladie, le décès, la retraite, etc. Nos produits vie sont :</p>
-          <img src="images/expert.jpg" alt="Une conseillère reçoit un couple" loading="lazy">
-        </div>
-        <div class="acc" data-acc="vie"></div>
-      </div>
+      <div class="fam-intro" id="fam-intro"></div>
+      <div class="pgrid" id="pgrid" role="tabpanel" aria-labelledby="tab-all"></div>
+      <dialog class="pd" id="pd" aria-labelledby="pd-t"></dialog>
     </div>
   </section>
 </section>
@@ -752,10 +825,10 @@ html.calm{scroll-behavior:auto}
 <section data-view="actualites">
   <div class="page-hero"><div class="wrap">
     <p class="crumb"><a href="#accueil">Accueil</a> / Actualités</p>
-    <h1>Aperçus et mises à jour</h1>
-    <p class="lead">Conseils pratiques pour bien choisir et bien utiliser vos assurances.</p>
+    <h1>Actualités et engagements</h1>
+    <p class="lead">Vie de l'entreprise, partenariats, dons et actions solidaires : suivez NAOURA ASSURANCES au quotidien.</p>
   </div></div>
-  <section class="band"><div class="wrap"><div class="posts" data-posts="all"></div></div></section>
+  <section class="band"><div class="wrap"><div class="nfilter" id="nfilter" role="group" aria-label="Filtrer les actualités"></div><div class="posts" data-posts="all"></div><p class="nempty" id="nempty" hidden></p></div></section>
 </section>
 
 <section data-view="article">
@@ -860,7 +933,7 @@ html.calm{scroll-behavior:auto}
       <div class="about">
         <img src="images/logo-blanc.png" alt="NAOURA ASSURANCES" width="584" height="132">
         <p>Courtier en assurances agréé en Côte d'Ivoire. Des solutions d'assurance fiables et personnalisées, négociées pour vous auprès des meilleures compagnies.</p>
-        <p class="agr">Agrément F157/MEF/DGTCP/DA-DEMO du 31 mai 2018 · S.A au capital de 100 000 000 F CFA</p>
+        <p class="agr">Agrément courtier F157/MEF/DGTCP/DA-DEMO du 31 mai 2018 · Agrément santé · S.A au capital de 100 000 000 F CFA</p>
       </div>
       <div>
         <h4>Navigation</h4>
@@ -963,8 +1036,7 @@ function partnerHTML(p,hide){return '<div class="partner"'+(hide?' aria-hidden="
 function clientHTML(c,hide){return '<span class="client"'+(hide?' aria-hidden="true"':'')+'><i>'+initials(c)+'</i>'+c+'</span>'}
 function fill(el,arr,fn){el.innerHTML=arr.map(function(x){return fn(x,false)}).join("")+arr.map(function(x){return fn(x,true)}).join("")}
 fill($("#partners"),PARTNERS,partnerHTML);
-fill($("#clients-a"),CLIENTS.slice(0,14),clientHTML);
-fill($("#clients-b"),CLIENTS.slice(14),clientHTML);
+if($("#clients-a")){fill($("#clients-a"),CLIENTS.slice(0,14),clientHTML);fill($("#clients-b"),CLIENTS.slice(14),clientHTML)}
 
 /* ---------- Produits ---------- */
 var P=[
@@ -986,33 +1058,71 @@ var P=[
 ];
 var PROD={};P.forEach(function(p){if(p.id)PROD[p.id]=p});
 
-function renderAcc(fam){
-  var box=$('[data-acc="'+fam+'"]');
-  box.innerHTML=P.filter(function(p){return p.fam===fam}).map(function(p){
-    if(p.group)return '<p class="acc-group">'+p.group+'</p>';
-    return '<div class="item'+(p.sub?' sub':'')+'" id="item-'+p.id+'"><button type="button" aria-expanded="false" aria-controls="panel-'+p.id+'"><span class="ic">'+ico(p.ic)+'</span><span class="t">'+p.t+'</span><span class="pm" aria-hidden="true">+</span></button>'+
-      '<div class="pw" id="panel-'+p.id+'"><div><div class="panel">'+p.d.map(function(x){return '<p>'+x+'</p>'}).join("")+
-      (p.net?'<p class="netw"><b>Réseau de soins :</b> la liste des cliniques, pharmacies et laboratoires partenaires sera bientôt disponible ici. En attendant, contactez-nous pour connaître l\'établissement le plus proche de chez vous.</p>':'')+
-      '<div class="mini"><a class="btn btn-primary" href="#rendez-vous" data-prod="'+p.id+'">Demander un devis</a></div></div></div></div></div>';
-  }).join("");
+var FAML={iard:"IARDT",vie:"VIE"};
+var FAMS={
+ all:{h:'Tous nos produits<small>Assurances de biens, de responsabilité et de personnes</small>',p:"Deux grandes familles pour protéger vos biens, votre activité et les personnes qui comptent pour vous. Comme courtier, nous comparons pour vous les offres de nos compagnies partenaires et défendons vos intérêts en cas de sinistre."},
+ iard:{h:'<span class="big">IARDT</span><small>Incendies, Accidents, Risques Divers et Techniques</small>',p:"Le sigle IARDT, qu'on retrouve dans le secteur de l'assurance, désigne une famille spécifique d'assurance : il est l'acronyme d'<b>Incendies, Accidents, Risques Divers et Techniques</b>. Les produits IARDT protègent vos biens et votre activité contre les risques du quotidien : locaux, équipements, stocks, véhicules, chantiers et installations techniques."},
+ vie:{h:'<span class="big">VIE</span><small>Assurances de personnes</small>',p:"Les produits d'assurance vie sont aussi appelés les <b>assurances de personnes</b>. Par opposition aux assurances de biens (IARDT), elles ont pour objet de garantir collectivement ou individuellement la personne humaine : accidents corporels, invalidité, maladie, décès, études des enfants, retraite."}
+};
+function excerpt(p){if(p.s)return p.s;var t=p.d[0],m=t.match(/^.+?[.!?](\s|$)/),x=m?m[0].trim():t;if(x.length>170){x=x.slice(0,165).replace(/\s+\S*$/,"")+"…"}return x}
+function kicker(p){return FAML[p.fam]+(p.sub?" · Risques divers":"")}
+function visual(p,big){return '<div class="pc-vis v-'+p.fam+'">'+(p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'<span class="pc-big" aria-hidden="true">'+ico(p.ic)+'</span>')+'<span class="pc-tag">'+kicker(p)+'</span>'+(p.img?'':'<span class="pc-ic">'+ico(p.ic)+'</span>')+'</div>'}
+$("#pgrid").innerHTML=P.filter(function(p){return p.id}).map(function(p){
+  return '<a class="pcard" href="#'+p.id+'" data-fam="'+p.fam+'" id="card-'+p.id+'">'+visual(p)+'<div class="pc-body"><h3>'+p.t+'</h3><p>'+excerpt(p)+'</p><span class="link-arrow">En savoir plus</span></div></a>';
+}).join("");
+var curTab="all";
+function setTab(f){
+  curTab=f;
+  ["all","iard","vie"].forEach(function(x){$("#tab-"+x).setAttribute("aria-selected",x===f)});
+  $("#pgrid").setAttribute("aria-labelledby","tab-"+f);
+  $("#fam-intro").innerHTML='<h2>'+FAMS[f].h+'</h2><p>'+FAMS[f].p+'</p>';
+  var k=0;$$(".pcard").forEach(function(c){var on=f==="all"||c.getAttribute("data-fam")===f;c.hidden=!on;if(on)c.style.setProperty("--i",Math.min(k++,10))});
+  document.dispatchEvent(new CustomEvent("naoura:tab",{detail:f}));
 }
-renderAcc("iard");renderAcc("vie");
-$$('.acc').forEach(function(acc){acc.addEventListener("click",function(e){var b=e.target.closest(".item>button");if(!b)return;toggleItem(b.parentNode)})});
-function toggleItem(it,force){var open=force!==undefined?force:!it.classList.contains("open");it.classList.toggle("open",open);it.querySelector("button").setAttribute("aria-expanded",open)}
+var pd=$("#pd");
+function openProd(id){
+  var p=PROD[id];if(!p)return;
+  pd.innerHTML='<button class="pd-x" type="button" aria-label="Fermer">×</button>'+visual(p)+'<div class="pd-body"><span class="eyebrow">'+kicker(p)+'</span><h2 id="pd-t">'+p.t+'</h2>'+p.d.map(function(x){return '<p>'+x+'</p>'}).join("")+
+    (p.net?'<p class="netw"><b>Réseau de soins :</b> la liste des cliniques, pharmacies et laboratoires partenaires sera bientôt disponible ici. En attendant, contactez-nous pour connaître l\'établissement le plus proche de chez vous.</p>':'')+
+    '<div class="mini"><a class="btn btn-primary" href="#rendez-vous" data-prod="'+p.id+'">Demander un devis</a><a class="btn btn-ghost" href="#contact">Poser une question</a></div></div>';
+  if(!pd.open){if(pd.showModal)pd.showModal();else pd.setAttribute("open","")}
+}
+pd.addEventListener("click",function(e){if(e.target===pd||e.target.closest(".pd-x"))pd.close()});
+pd.addEventListener("close",function(){if(PROD[(location.hash||"").slice(1)])history.replaceState(null,"","#services")});
 
 $$("[data-chips]").forEach(function(el){var f=el.getAttribute("data-chips");el.innerHTML=P.filter(function(p){return p.fam===f&&p.id}).map(function(p){return '<a class="chip" href="#'+p.id+'">'+p.t.replace(/^Assurance /,"").replace(/^./,function(c){return c.toUpperCase()})+'</a>'}).join("")});
 
-var sel=$("#r-prod");sel.innerHTML='<option value="">Je ne sais pas encore</option>'+P.filter(function(p){return p.id}).map(function(p){return '<option value="'+p.id+'">'+p.t+' ('+p.fam.toUpperCase()+')</option>'}).join("");
+/* ---------- Clients en chiffres : NAOURA remplace les valeurs ci-dessous, puis passe aConfirmer à false ---------- */
+var CLIENTS_CHIFFRES={
+ aConfirmer:true,
+ branches:[
+  {ic:"car",t:"Automobile",n:1250},
+  {ic:"health",t:"Santé",n:860},
+  {ic:"shop",t:"Multirisques et risques divers",n:340},
+  {ic:"heart",t:"Vie, épargne et retraite",n:290},
+  {ic:"bandage",t:"Individuelle accident et RC",n:210},
+  {ic:"plane",t:"Voyage",n:150}
+ ]
+};
+(function(){
+  var b=CLIENTS_CHIFFRES.branches,tot=0,max=0;b.forEach(function(x){tot+=x.n;if(x.n>max)max=x.n});
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+  var T=$("#cc-total");T.setAttribute("data-count",tot);T.textContent=fmt(tot);
+  $("#cc-note").hidden=!CLIENTS_CHIFFRES.aConfirmer;
+  $("#cc-list").innerHTML=b.map(function(x){return '<div class="cc-item"><span class="ic">'+ico(x.ic)+'</span><b data-count="'+x.n+'" data-fmt>'+fmt(x.n)+'</b><span>'+x.t+'</span><i class="bar"><i style="--w:'+(x.n/max).toFixed(3)+'"></i></i></div>'}).join("");
+})();
 
-/* Onglets IARD / VIE */
-function setTab(f){["iard","vie"].forEach(function(x){$("#tab-"+x).setAttribute("aria-selected",x===f);$("#fam-"+x).hidden=x!==f});document.dispatchEvent(new CustomEvent("naoura:tab",{detail:f}))}
+var sel=$("#r-prod");sel.innerHTML='<option value="">Je ne sais pas encore</option>'+P.filter(function(p){return p.id}).map(function(p){return '<option value="'+p.id+'">'+p.t+' ('+FAML[p.fam]+')</option>'}).join("");
+
+/* Onglets Tous / IARDT / VIE */
 $$('[role="tab"]').forEach(function(t){t.addEventListener("click",function(){setTab(t.id.slice(4))})});
+setTab("all");
 
 /* ---------- Pourquoi nous (carrousel 3D) ---------- */
 var WHY=[
  {ic:"sliders",t:"Plans personnalisés",d:"Des options de couverture adaptées à vos besoins et à votre mode de vie."},
  {ic:"bolt",t:"Suivi rapide des sinistres",d:"Nous montons votre dossier et défendons vos intérêts auprès de la compagnie, jusqu'à l'indemnisation."},
- {ic:"award",t:"Expertise de confiance",d:"Plus de 8 ans d'expérience dans le courtage, avec un agrément du Ministère de l'Économie et des Finances."},
+ {ic:"award",t:"Expertise de confiance",d:"Plus de 8 ans d'expérience dans le courtage, avec un double agrément : courtier en assurances et santé."},
  {ic:"headset",t:"Une équipe joignable",d:"Un conseiller dédié au siège d'Abidjan et dans nos délégations de Korhogo et de Kani."},
  {ic:"handshake",t:"Primes négociées",d:"Nous mettons en concurrence 14 compagnies pour obtenir la meilleure couverture au meilleur prix."},
  {ic:"wallet",t:"Paiement adapté",d:"Plusieurs modalités de paiement des primes, adaptées à votre trésorerie."}
@@ -1093,14 +1203,72 @@ var FAQ=[
 $("#faq-list").innerHTML=FAQ.map(function(f,i){return '<details id="q'+(i+1)+'"><summary><span class="n">'+String(i+1).padStart(2,"0")+'.</span><span class="t">'+f.q+'</span></summary><div class="ans">'+f.a+'</div></details>'}).join("");
 
 /* ---------- Actualités ---------- */
+var CATS={entreprise:"Vie de l'entreprise",partenariat:"Partenariats",dons:"Dons et solidarité",conseils:"Conseils"};
+var CATIC={entreprise:"award",partenariat:"handshake",dons:"heart",conseils:"bulb"};
+/* Pour ajouter les photos de la CGECI : img:"images/cgeci-1.jpg" et gallery:["images/cgeci-1.jpg","images/cgeci-2.jpg",...] */
 var POSTS=[
- {id:"choisir-assurance-vie",img:"images/blog1.jpg",date:"15 octobre 2026",t:"5 conseils essentiels pour choisir le bon plan d'assurance vie",b:["Une assurance vie se choisit en fonction d'un objectif précis : protéger sa famille en cas de décès, financer les études des enfants ou préparer sa retraite. Avant de comparer les offres, posez clairement votre objectif.","1. Évaluez le capital dont vos proches auraient besoin. 2. Choisissez une prime que vous pourrez payer sur toute la durée du contrat. 3. Vérifiez les exclusions et le délai de carence. 4. Désignez précisément vos bénéficiaires et mettez cette désignation à jour. 5. Comparez plusieurs compagnies.","C'est précisément le rôle d'un courtier : NAOURA ASSURANCES S.A compare pour vous les offres de ses compagnies partenaires et vous présente celle qui correspond le mieux à votre situation."]},
- {id:"avantages-assurance-vie",img:"images/blog2.jpg",date:"23 mai 2026",t:"Principaux avantages de l'assurance vie à connaître",b:["L'assurance vie protège vos proches : en cas de décès, le capital prévu est versé aux bénéficiaires que vous avez désignés.","Elle permet aussi d'épargner pour un projet : l'assurance études finance les études supérieures de vos enfants, l'épargne retraite vous assure un capital ou une rente au moment de votre départ.","Pour les entreprises, le contrat indemnités de fin de carrière permet de provisionner à l'avance une dette sociale et de fidéliser les salariés."]},
- {id:"mythes-assurance-vie",img:"images/blog3.jpg",date:"23 février 2026",t:"Mythes courants sur l'assurance vie démystifiés",b:["« C'est trop cher » : il existe des formules adaptées à tous les budgets, avec des primes mensuelles ou annuelles.","« C'est seulement pour les personnes âgées » : plus on souscrit tôt, plus la prime est faible et plus l'épargne a le temps de se constituer.","« L'assureur ne paie jamais » : une déclaration exacte à la souscription et un contrat bien lu sont les meilleures garanties d'être indemnisé. Votre courtier est là pour vous y aider."]}
+ {id:"naoura-rejoint-la-cgeci",cat:"entreprise",date:"3 décembre 2026",img:"images/cgeci-01.jpg",cover:"NAOURA ASSURANCES, membre de la CGECI",
+  t:"NAOURA ASSURANCES rejoint la CGECI, le patronat ivoirien",
+  b:['<p class="lede">Le jeudi 3 décembre 2026, à la Maison de l\'Entreprise au Plateau, la CGECI a officiellement accueilli ses nouveaux membres lors de la 2<sup>e</sup> édition du CGECI Business Meet. NAOURA ASSURANCES S.A, représentée par son Directeur Général, M. Mamadou MEITE, fait désormais partie de la Confédération Générale des Entreprises de Côte d\'Ivoire, la principale organisation patronale du pays. Pour notre cabinet de courtage, agréé depuis 2018, cette adhésion marque une étape : elle nous place aux côtés des entreprises qui portent l\'économie ivoirienne et renforce notre engagement envers les clients qui nous confient leurs risques.</p>',
+     '<h2>La CGECI, voix du secteur privé ivoirien</h2>',
+     "Née en 2005 de la restructuration du Conseil National du Patronat Ivoirien, la CGECI fédère des groupements professionnels, des associations d'entreprises et des entreprises de tous les secteurs : industrie, commerce, services, banque et assurance. Elle rassemble aujourd'hui plus de 4 000 entreprises, qui représentent environ 80 % des recettes fiscales de l'État.",
+     "Sa mission : représenter et défendre les intérêts des entreprises, améliorer l'environnement des affaires et faire vivre le dialogue avec l'État et les partenaires sociaux.",
+     '<h2>Pourquoi NAOURA ASSURANCES rejoint le patronat</h2>',
+     '<ul><li><b>Prendre part aux échanges</b> sur l\'environnement des affaires et sur la place de l\'assurance dans l\'économie ivoirienne.</li><li><b>Aller à la rencontre des dirigeants</b> des entreprises membres pour mieux comprendre leurs risques et leurs besoins.</li><li><b>Partager une même exigence</b> de professionnalisme, d\'éthique et de responsabilité.</li></ul>',
+     '<h2>Ce que cela change pour nos clients</h2>',
+     "Notre métier de courtier consiste à défendre l'intérêt de l'assuré face aux compagnies. Être membre de la CGECI nous donne une lecture plus fine des enjeux des entreprises : réglementation, fiscalité, sécurité des chantiers, protection sociale des salariés.",
+     "Nous pourrons ainsi proposer des couvertures IARDT et vie encore mieux adaptées : flottes automobiles, multirisques professionnelles, tous risques chantier, santé collective ou indemnités de fin de carrière.",
+     '<h2>Une étape dans notre parcours</h2>',
+     "Agréée par le Ministère de l'Économie et des Finances le 31 mai 2018, NAOURA ASSURANCES S.A accompagne des entreprises, des collectivités et des particuliers depuis ses bureaux d'Abidjan, de Korhogo et de Kani. Cette adhésion prolonge l'ambition portée par son fondateur, M. Mamadou MEITE : contribuer à améliorer l'image de l'assurance et participer à la construction d'une Côte d'Ivoire émergente.",
+     "<b>Chef d'entreprise, vous souhaitez faire le point sur la protection de votre activité ?</b> Nos conseillers analysent vos contrats et comparent pour vous les offres de nos compagnies partenaires."],
+  gallery:["images/cgeci-01.jpg","images/cgeci-02.jpg","images/cgeci-03.jpg","images/cgeci-04.jpg","images/cgeci-05.jpg","images/cgeci-06.jpg","images/cgeci-07.jpg","images/cgeci-08.jpg","images/cgeci-09.jpg","images/cgeci-10.jpg","images/cgeci-11.jpg","images/cgeci-12.jpg","images/cgeci-13.jpg"],credit:"Photos : STANE group"},
+ {id:"worodougou-assurance-sante",cat:"partenariat",date:"2 mars 2020",cover:"Conseil Régional du Worodougou",
+  t:"Assurance santé : NAOURA aux côtés du Conseil Régional du Worodougou",
+  b:["Le lundi 2 mars 2020, M. Mamadou MEITE, Directeur Général de NAOURA ASSURANCES S.A, et M. FOFANA Bouaké, Président du Conseil Régional du Worodougou, ont procédé à la remise officielle des cartes d'assurance santé du personnel du Conseil Régional.",
+     "Cette remise fait suite à la signature d'une convention de partenariat entre les deux organismes. Les agents du Conseil Régional du Worodougou et leurs familles bénéficient ainsi de prestations médicales de qualité.",
+     "L'action s'inscrit dans la politique sociale du Président FOFANA Bouaké : les bénéficiaires profitent d'une prise en charge médicale de 80 % dans les structures sanitaires publiques et privées, sur toute l'étendue du territoire."]},
+ {id:"partenariat-celpaid",cat:"partenariat",date:"2020",cover:"NAOURA × CELPAID FINANCES",
+  t:"Partenariat NAOURA – CELPAID FINANCES",
+  b:["NAOURA ASSURANCES S.A et CELPAID FINANCES S.A ont signé une convention de partenariat pour la distribution de produits d'assurance automobile et moto via la plateforme E-NAOURA.",
+     "Ce partenariat vise à rendre la souscription d'une assurance auto ou moto plus simple et plus accessible."]},
+ {id:"fete-des-peres",cat:"entreprise",date:"2020",cover:"Les papas de NAOURA à l'honneur",
+  t:"Les papas de NAOURA ASSURANCES célébrés",
+  b:["Chez NAOURA ASSURANCES S.A, nous prenons soin les uns des autres. À l'occasion de la fête des pères, les papas de l'équipe ont été mis à l'honneur.",
+     "En ces temps de crise sanitaire mondiale liée à la Covid-19, votre courtier de référence reste mobilisé pour vous assurer. N'hésitez pas à nous contacter."]},
+ {id:"choisir-assurance-vie",cat:"conseils",img:"images/blog1.jpg",date:"15 octobre 2026",t:"5 conseils essentiels pour choisir le bon plan d'assurance vie",b:["Une assurance vie se choisit en fonction d'un objectif précis : protéger sa famille en cas de décès, financer les études des enfants ou préparer sa retraite. Avant de comparer les offres, posez clairement votre objectif.","1. Évaluez le capital dont vos proches auraient besoin. 2. Choisissez une prime que vous pourrez payer sur toute la durée du contrat. 3. Vérifiez les exclusions et le délai de carence. 4. Désignez précisément vos bénéficiaires et mettez cette désignation à jour. 5. Comparez plusieurs compagnies.","C'est précisément le rôle d'un courtier : NAOURA ASSURANCES S.A compare pour vous les offres de ses compagnies partenaires et vous présente celle qui correspond le mieux à votre situation."]},
+ {id:"avantages-assurance-vie",cat:"conseils",img:"images/blog2.jpg",date:"23 mai 2026",t:"Principaux avantages de l'assurance vie à connaître",b:["L'assurance vie protège vos proches : en cas de décès, le capital prévu est versé aux bénéficiaires que vous avez désignés.","Elle permet aussi d'épargner pour un projet : l'assurance études finance les études supérieures de vos enfants, l'épargne retraite vous assure un capital ou une rente au moment de votre départ.","Pour les entreprises, le contrat indemnités de fin de carrière permet de provisionner à l'avance une dette sociale et de fidéliser les salariés."]},
+ {id:"mythes-assurance-vie",cat:"conseils",img:"images/blog3.jpg",date:"23 février 2026",t:"Mythes courants sur l'assurance vie démystifiés",b:["« C'est trop cher » : il existe des formules adaptées à tous les budgets, avec des primes mensuelles ou annuelles.","« C'est seulement pour les personnes âgées » : plus on souscrit tôt, plus la prime est faible et plus l'épargne a le temps de se constituer.","« L'assureur ne paie jamais » : une déclaration exacte à la souscription et un contrat bien lu sont les meilleures garanties d'être indemnisé. Votre courtier est là pour vous y aider."]}
 ];
-$$("[data-posts]").forEach(function(box){box.innerHTML=POSTS.map(function(p){return '<a class="post" href="#'+p.id+'"><img src="'+p.img+'" alt="" loading="lazy"><time>'+p.date+'</time><h3>'+p.t+'</h3><span class="link-arrow">Lire plus</span></a>'}).join("")});
+function coverHTML(p){return p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'<div class="cover c-'+p.cat+'"><span class="pc-big" aria-hidden="true">'+ico(CATIC[p.cat])+'</span><small>'+CATS[p.cat]+'</small><b>'+(p.cover||p.t)+'</b></div>'}
+function postHTML(p,k){return '<a class="post" href="#'+p.id+'" style="--i:'+k+'">'+coverHTML(p)+'<span class="meta"><span class="cat">'+CATS[p.cat]+'</span><time>'+p.date+'</time></span><h3>'+p.t+'</h3><span class="link-arrow">Lire plus</span></a>'}
+$$('[data-posts="3"]').forEach(function(box){box.innerHTML=POSTS.filter(function(p){return p.cat!=="conseils"}).slice(0,3).map(postHTML).join("")});
+var newsBox=$('[data-posts="all"]');
+function showNews(c){
+  var list=POSTS.filter(function(p){return c==="all"||p.cat===c});
+  newsBox.innerHTML=list.map(postHTML).join("");
+  $("#nempty").hidden=list.length>0;
+  $("#nempty").textContent=c==="dons"?"Les prochains dons et actions solidaires de NAOURA ASSURANCES seront publiés ici.":"Aucune actualité dans cette rubrique pour le moment.";
+  $$("#nfilter button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-c")===c)});
+  newsBox.classList.remove("enter");void newsBox.offsetWidth;newsBox.classList.add("enter");
+}
+$("#nfilter").innerHTML=[["all","Tout"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})).map(function(x){var n=x[0]==="all"?POSTS.length:POSTS.filter(function(p){return p.cat===x[0]}).length;return '<button type="button" data-c="'+x[0]+'" aria-pressed="false">'+x[1]+'<small>'+n+'</small></button>'}).join("");
+$("#nfilter").addEventListener("click",function(e){var b=e.target.closest("button");if(b)showNews(b.getAttribute("data-c"))});
+showNews("all");
 var POST={};POSTS.forEach(function(p){POST[p.id]=p});
-function showArticle(p){$("#article").innerHTML='<p class="crumb"><a href="#accueil">Accueil</a> / <a href="#actualites">Actualités</a></p><time class="crumb">'+p.date+'</time><h1 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">'+p.t+'</h1><img src="'+p.img+'" alt="">'+p.b.map(function(x){return '<p>'+x+'</p>'}).join("")+'<div><a class="btn btn-primary" href="#rendez-vous">Parler à un conseiller</a></div>'}
+/* Visionneuse de la galerie */
+var curGal=[],gi=0,lb=document.createElement("dialog");lb.className="lb";lb.setAttribute("aria-label","Photo agrandie");
+lb.innerHTML='<img alt=""><p></p><button class="lb-p" type="button" aria-label="Photo précédente">‹</button><button class="lb-n" type="button" aria-label="Photo suivante">›</button><button class="lb-x" type="button" aria-label="Fermer">×</button>';
+document.body.appendChild(lb);
+function lbShow(i){gi=(i+curGal.length)%curGal.length;$("img",lb).src=curGal[gi];$("p",lb).textContent=(gi+1)+" / "+curGal.length}
+lb.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===lb)lb.close();return}if(b.classList.contains("lb-x"))lb.close();else lbShow(gi+(b.classList.contains("lb-n")?1:-1))});
+lb.addEventListener("keydown",function(e){if(e.key==="ArrowRight")lbShow(gi+1);if(e.key==="ArrowLeft")lbShow(gi-1)});
+$("#article").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;lbShow(+b.getAttribute("data-g"));lb.showModal()});
+function showArticle(p){
+  var gal="";
+  if(p.gallery){gal='<h2>En images</h2>'+(p.gallery.length?'<div class="gallery">'+p.gallery.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-label="Agrandir la photo '+(i+1)+'"><img src="'+g+'" alt="Photo '+(i+1)+' du CGECI Business Meet" loading="lazy"></button>'}).join("")+'</div>'+(p.credit?'<p class="credit">'+p.credit+'</p>':''):'<p class="gal-empty">Les photos seront ajoutées très prochainement.</p>')}
+  curGal=p.gallery||[];
+  $("#article").innerHTML='<p class="crumb"><a href="#accueil">Accueil</a> / <a href="#actualites">Actualités</a></p><span class="meta"><span class="cat">'+CATS[p.cat]+'</span> · <time>'+p.date+'</time></span><h1 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">'+p.t+'</h1>'+coverHTML(p)+p.b.map(function(x){return x.charAt(0)==="<"?x:'<p>'+x+'</p>'}).join("")+gal+'<div><a class="btn btn-primary" href="#rendez-vous">Parler à un conseiller</a></div>';
+}
 
 /* ---------- Navigation par vues ---------- */
 var VIEWS=$$("[data-view]").map(function(v){return v.getAttribute("data-view")});
@@ -1116,10 +1284,12 @@ function route(){
   $$(".nav a").forEach(function(a){if(a.getAttribute("href")==="#"+navKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
   document.title=(view==="accueil"?"NAOURA ASSURANCES":({"a-propos":"À propos","services":"Nos produits","actualites":"Actualités","article":"Actualités","faq":"FAQ","contact":"Contact","rendez-vous":"Rendez-vous"}[view]+" · NAOURA ASSURANCES"));
-  if(focusItem){var p=PROD[focusItem];setTab(p.fam);var it=$("#item-"+focusItem);toggleItem(it,true);setTimeout(function(){it.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})},60)}
+  if(!focusItem&&pd.open)pd.close();
+  if(focusItem){var p=PROD[focusItem];if(curTab!=="all"&&curTab!==p.fam)setTab(p.fam);var it=$("#card-"+focusItem);setTimeout(function(){it.scrollIntoView({block:"center"});openProd(focusItem)},60)}
   else if(/^q\d+$/.test(h)){var d=$("#"+h);if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},60)}}
   else window.scrollTo(0,0);
   if(view==="accueil")layout();
+  $(".cta").hidden=view==="accueil";
   document.dispatchEvent(new CustomEvent("naoura:view",{detail:view}));
 }
 window.addEventListener("hashchange",route);
@@ -1130,6 +1300,26 @@ document.addEventListener("click",function(e){
 var pendingTab=null,pendingProd=null;
 window.addEventListener("hashchange",function(){if(pendingTab){setTab(pendingTab);pendingTab=null}if(pendingProd){$("#r-prod").value=pendingProd;pendingProd=null}});
 route();
+
+/* Diaporama du bandeau d'accueil */
+(function(){
+  var hero=$("#hero"),imgs=$$(".hs",hero),copies=$$(".hero-copies>.hero-copy",hero),nav=$("#hero-nav"),cur=0;
+  nav.innerHTML=imgs.map(function(im,i){return '<button type="button" aria-label="Image '+(i+1)+' sur '+imgs.length+'"><i></i></button>'}).join("");
+  var dots=$$("button",nav);
+  function go(n){
+    cur=(n+imgs.length)%imgs.length;var news=cur>0;
+    imgs.forEach(function(im,i){im.classList.toggle("on",i===cur)});
+    dots.forEach(function(d,i){d.classList.remove("on");void d.offsetWidth;d.classList.toggle("on",i===cur);d.classList.toggle("done",i<cur);if(i===cur)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});
+    var was=hero.classList.contains("news");hero.classList.toggle("news",news);
+    copies.forEach(function(c,i){var on=(i===1)===news;c.classList.toggle("off",!on);if(on)c.removeAttribute("inert");else c.setAttribute("inert","");if(on&&was!==news){c.classList.remove("again");void c.offsetWidth;c.classList.add("again")}});
+  }
+  dots.forEach(function(d,i){d.addEventListener("click",function(){go(i)});d.addEventListener("animationend",function(){if(d.classList.contains("on"))go(cur+1)})});
+  hero.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hero.classList.add("paused")});
+  hero.addEventListener("pointerleave",function(){hero.classList.remove("paused")});
+  hero.addEventListener("focusin",function(){hero.classList.add("paused")});
+  hero.addEventListener("focusout",function(){hero.classList.remove("paused")});
+  go(0);
+})();
 
 /* Menu téléphone */
 $("#menu").addEventListener("click",function(){var o=$("#nav").classList.toggle("open");this.setAttribute("aria-expanded",o)});
@@ -1181,26 +1371,27 @@ function split(el){
   el.textContent="";el.appendChild(frag);el.classList.add("split");
 }
 split($(".hero-copy h1"));
-$$(".sec-head h2,.page-hero h1,.claim-intro h2,.who-text h2,.pillar-head h2,.stats-band h2,.cta-copy h2,.form>h2").forEach(function(h){split(h);h.setAttribute("data-r","words")});
+$$(".cc-total h2,.sec-head h2,.page-hero h1,.claim-intro h2,.who-text h2,.pillar-head h2,.stats-band h2,.cta-copy h2,.form>h2").forEach(function(h){split(h);h.setAttribute("data-r","words")});
 
 /* Repérage des éléments à faire apparaître */
 function tag(sel,type,stagger){$$(sel).forEach(function(el){
   if(el.hasAttribute("data-r"))return;el.setAttribute("data-r",type||"");
   if(stagger!==false)el.style.setProperty("--d",Math.min(Array.prototype.indexOf.call(el.parentNode.children,el),8));
 })}
-tag(".sec-head>*,.page-hero .wrap>*,.claim-intro>*,.who-text>*,.cta-copy>*,.pillar-head>*,.facts>.fact");
+tag(".cc-total>*,.sec-head>*,.page-hero .wrap>*,.claim-intro>*,.who-text>*,.cta-copy>*,.pillar-head>*,.facts>.fact");
 tag(".marquee-block>*");
-tag(".plan,.stat,.post,.member,.faq details,.foot-grid>*,.offices>*");
+tag(".cc-item,.plan,.stat,.post,.member,.faq details,.foot-grid>*,.offices>*");
 tag(".steps:not(.plain) li,.ilist li","right");
-tag(".plan-img,.who>img,.quote img","clip",false);
+tag(".plan-img,.who>img","clip",false);
 tag(".c3d,.cta-card","zoom",false);
 tag(".c3d-ctrl,.tabs",null,false);
-tag(".quote>div,.form","left",false);
+tag(".quote>div","zoom",false);
+tag(".form","left",false);
 $$(".chips").forEach(function(c){$$(".chip",c).forEach(function(x,k){x.style.setProperty("--i",k)})});
 $$(".acc").forEach(function(a){$$(":scope>*",a).forEach(function(x,k){x.style.setProperty("--i",Math.min(k,12))})});
 $$(".plan,.c3d-card,.ilist li,.office,.member,.item,.form").forEach(function(c){c.classList.add("spot")});
-$(".hero-frame>img").setAttribute("data-par",".08");
-$$(".who>img,.quote img").forEach(function(i){i.setAttribute("data-par",".06")});
+$$(".hero-frame>img").forEach(function(i){i.setAttribute("data-par",".08")});
+$$(".who>img").forEach(function(i){i.setAttribute("data-par",".06")});
 
 /* Apparition quand l'élément entre à l'écran */
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
@@ -1210,8 +1401,8 @@ var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
 
 /* Compteurs qui défilent jusqu'au chiffre */
 function count(el){
-  var end=+el.getAttribute("data-count"),suf=el.getAttribute("data-suffix")||"",start=end>1000?end-40:0,t0=null,dur=2000;
-  function f(t){if(t0===null)t0=t;var p=Math.min((t-t0)/dur,1),e=p===1?1:1-Math.pow(2,-10*p);el.textContent=Math.round(start+(end-start)*e)+suf;if(p<1)requestAnimationFrame(f)}
+  var end=+el.getAttribute("data-count"),suf=el.getAttribute("data-suffix")||"",start=el.hasAttribute("data-from")?+el.getAttribute("data-from"):0,fm=el.hasAttribute("data-fmt"),t0=null,dur=end>999?2400:2000;
+  function f(t){if(t0===null)t0=t;var p=Math.min((t-t0)/dur,1),e=p===1?1:1-Math.pow(2,-10*p),v=Math.round(start+(end-start)*e);el.textContent=(fm?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f"):v)+suf;if(p<1)requestAnimationFrame(f)}
   requestAnimationFrame(f);
 }
 var cio=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cio.unobserve(e.target);count(e.target)}})},{threshold:.6}):null;
@@ -1224,11 +1415,11 @@ function arm(scope){
 }
 arm(document);
 
-/* Onglets IARD / VIE : pastille glissante et entrée des produits */
+/* Onglets Tous / IARDT / VIE : pastille glissante et entrée des produits */
 var tabs=$(".tabs"),ind=$(".tabs .ind");
 tabs.classList.add("has-ind");
 function placeInd(){var b=$('[aria-selected="true"]',tabs);if(!b||!b.offsetWidth)return;ind.style.width=b.offsetWidth+"px";ind.style.transform="translateX("+b.offsetLeft+"px)"}
-function enterFamily(){var f=$(".family:not([hidden])");if(!f)return;f.classList.remove("enter");void f.offsetWidth;f.classList.add("enter")}
+function enterFamily(){[$("#pgrid"),$("#fam-intro")].forEach(function(f){f.classList.remove("enter");void f.offsetWidth;f.classList.add("enter")})}
 document.addEventListener("naoura:tab",function(){placeInd();enterFamily()});
 document.addEventListener("naoura:view",function(e){
   var v=$('[data-view="'+e.detail+'"]');
@@ -1240,7 +1431,7 @@ window.addEventListener("resize",placeInd);
 placeInd();
 
 /* Défilement : progression, en-tête, parallaxe, fil des étapes, retour en haut */
-var prog=$("#progress"),top=$(".top"),toTop=$("#to-top"),heroCopy=$(".hero-copy"),ticking=false;
+var prog=$("#progress"),top=$(".top"),toTop=$("#to-top"),heroCopy=$(".hero-copies"),ticking=false;
 function frame(){
   ticking=false;
   var y=window.scrollY||0,h=root.scrollHeight-innerHeight,p=h>0?Math.min(y/h,1):0;
