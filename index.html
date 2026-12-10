@@ -38,6 +38,7 @@
   --line:#dde6f1;
   --accent:#00b1ef;
   --accent-ink:#ffffff;
+  --amber:#F29900;
   --accent-hover:#000051;
   --accent-soft:#d9f3fd;
   --band:#00b1ef;
@@ -81,6 +82,8 @@ p{margin:0}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -12px var(--accent)}
 .btn-primary:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.btn-amber,.btn-primary.btn-amber{background:var(--amber);color:#000051;box-shadow:0 10px 24px -12px var(--amber)}
+.btn-amber:hover,.btn-primary.btn-amber:hover{background:#ffb02e;color:#000051}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
 .btn-ghost:hover{border-color:var(--accent)}
 .btn svg{width:18px;height:18px}
@@ -123,7 +126,7 @@ p{margin:0}
 .hero-copy{position:relative;z-index:1;padding:clamp(28px,5vw,64px);max-width:640px;display:grid;gap:18px;color:#fff}
 .hero-copy h1{color:#fff}
 .hero-copy p{color:#e4e8ff;font-size:1.08rem}
-.hero-copy .eyebrow{color:#7fdcff}
+.hero-copy .eyebrow{color:#ffb02e}
 .hero-copy .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.88rem;color:#cfd6ff;margin-top:6px}
@@ -140,7 +143,10 @@ p{margin:0}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .partner{flex:0 0 auto;width:190px;height:96px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:12px 18px}
-.partner img{max-height:62px;width:auto;object-fit:contain}
+.partner img{max-height:62px;max-width:100%;width:auto;object-fit:contain}
+.partner img,.partner .word{filter:grayscale(1);opacity:.6;transition:filter .35s,opacity .35s}
+.partner:hover img,.partner:hover .word,.partner:focus-within img{filter:none;opacity:1}
+@media (hover:none){.partner img,.partner .word{filter:none;opacity:1}}
 .partner .word{font-weight:700;color:#000051;text-align:center;line-height:1.15;font-size:1rem;letter-spacing:.02em}
 .partner .word small{display:block;font-weight:500;font-size:.68rem;letter-spacing:.14em;color:#4b5079;margin-top:3px}
 .client{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.92rem;white-space:nowrap}
@@ -167,7 +173,7 @@ p{margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .stat{border-left:2px solid color-mix(in srgb,var(--band-ink) 30%,transparent);padding-left:16px}
 .stat b{display:block;font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;letter-spacing:-.03em;color:var(--band-ink);font-variant-numeric:tabular-nums;line-height:1.1}
-.stat span{font-size:.9rem;color:var(--band-ink);opacity:.85}
+.stat span{display:block;margin-top:10px;font-size:.9rem;line-height:1.45;color:var(--band-ink);opacity:.85}
 @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Carrousel 3D */
@@ -248,7 +254,7 @@ p{margin:0}
 .cc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
 .cc-total{display:grid;gap:18px;align-content:start}
 .cc-total h2{color:#fff}
-.cc-big b{display:block;font-size:clamp(3.4rem,8vw,6.2rem);font-weight:700;letter-spacing:-.05em;line-height:1;color:#00b1ef;font-variant-numeric:tabular-nums}
+.cc-big b{display:block;font-size:clamp(3.4rem,8vw,6.2rem);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}
 .cc-big span{display:block;margin-top:8px;color:#c9cdf0}
 .cc-note{font-size:.85rem;color:#c9cdf0;border:1px dashed rgba(255,255,255,.3);border-radius:10px;padding:8px 12px;justify-self:start}
 .cc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -280,8 +286,20 @@ p{margin:0}
 .pc-vis img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pc-big{position:absolute;right:-6%;bottom:-16%;width:62%;opacity:.22;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
 .pc-big svg{width:100%;height:auto;stroke-width:1.1}
-.pc-ic{position:absolute;left:20px;bottom:20px;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1}
-.pc-ic svg{width:28px;height:28px}
+.pc-ic{position:absolute;left:50%;top:50%;translate:-50% -42%;width:clamp(84px,36%,112px);aspect-ratio:1;border-radius:24px;background:#fff;box-shadow:0 18px 34px -16px rgba(0,0,30,.55),0 0 0 6px rgba(255,255,255,.14);display:grid;place-items:center;z-index:1}
+.pc-vis .pc-ic img{width:82%;height:82%;object-fit:contain;transition:none}
+/* Icônes produits : le trait se dessine, puis les couleurs se remplissent */
+.pc-ic svg{width:82%;height:82%;overflow:visible;display:block}
+.pc-ic svg .l{stroke:#000051;stroke-width:var(--sw,6);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0}
+.pc-ic svg.wait .l{stroke-dashoffset:1;fill-opacity:0}.pc-ic svg.wait .f{opacity:0}
+.pc-ic svg.go .l{animation:lnDraw 1.7s cubic-bezier(.55,.1,.35,1) both,lnFill .6s ease both;animation-delay:var(--d,0s),calc(var(--d,0s) + 1.35s)}
+.pc-ic svg.go .f{animation:fIn .7s ease both;animation-delay:calc(var(--d,0s) + 1.05s)}
+@keyframes lnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lnFill{from{fill-opacity:0}to{fill-opacity:1}}
+@keyframes fIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.pc-ic svg .f{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.pc-ic svg.wait .l{stroke-dashoffset:0;fill-opacity:1}.pc-ic svg.wait .f{opacity:1}.pc-ic svg.go .l,.pc-ic svg.go .f{animation:none}}
+.pd .pc-ic{width:120px}
 .pc-tag{position:absolute;left:20px;top:18px;z-index:1;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#000051;padding:5px 11px;border-radius:999px}
 .pcard:hover .pc-vis img{transform:scale(1.06)}
 .pc-body{padding:22px 22px 24px;display:grid;gap:10px;flex:1;align-content:start}
@@ -465,7 +483,8 @@ p{margin:0}
 .foot{background:var(--foot);color:var(--foot-text);padding-block:64px 28px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.5fr;gap:36px}
 .foot img{height:32px;width:auto}
-.foot h4{color:#fff;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.tels{display:grid;gap:4px}.tels a{white-space:nowrap}
+.foot h4{color:var(--amber);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .foot a{text-decoration:none;color:var(--foot-text)}
 .foot a:hover{color:#fff}
@@ -534,9 +553,7 @@ html{interpolate-size:allow-keywords}
 
 /* Partenaires */
 .partner{transition:transform .35s,box-shadow .35s}
-.partner img{filter:grayscale(1);opacity:.7;transition:filter .4s,opacity .4s}
 .partner:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.partner:hover img{filter:none;opacity:1}
 .client{transition:background .3s,border-color .3s}
 .client:hover{border-color:var(--accent);background:var(--accent-soft)}
 
@@ -594,7 +611,7 @@ html{interpolate-size:allow-keywords}
 .family.enter .acc>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms + .1s)}
 .pgrid.enter>.pcard{animation:cardIn .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms + .05s)}
 .fam-intro.enter>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}.fam-intro.enter>*+*{animation-delay:.1s}
-.anim .pgrid.enter .pc-ic svg{animation:icIn .9s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*70ms + .35s)}
+
 .posts.enter>.post{animation:cardIn .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(36px) scale(.97)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-40px)}}
@@ -661,7 +678,7 @@ html.calm{scroll-behavior:auto}
       <button class="icon-btn" id="theme" type="button" aria-label="Changer de thème">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a class="btn btn-primary" href="#rendez-vous">Prendre rendez-vous</a>
+      <a class="btn btn-primary btn-amber" href="#rendez-vous">Prendre rendez-vous</a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -685,7 +702,7 @@ html.calm{scroll-behavior:auto}
         <h1>Le bon contrat, chez la bonne compagnie, au juste prix.</h1>
         <p>NAOURA ASSURANCES S.A met en concurrence ses compagnies partenaires pour vous proposer la couverture qui correspond à vos besoins et à vos moyens, puis vous accompagne jusqu'au règlement de vos sinistres.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#rendez-vous">Prendre rendez-vous gratuit</a>
+          <a class="btn btn-primary btn-amber" href="#rendez-vous">Prendre rendez-vous gratuit</a>
           <a class="btn btn-ghost" href="#services">Voir nos produits</a>
         </div>
         <div class="hero-facts"><span>Agréé courtier et santé</span><span>14 compagnies partenaires</span><span>Abidjan · Korhogo · Kani</span></div>
@@ -730,7 +747,7 @@ html.calm{scroll-behavior:auto}
         <h2 id="t-clients">Ils nous confient leurs risques</h2>
         <div class="cc-big"><b id="cc-total" data-count="0" data-fmt>0</b><span>assurés accompagnés, toutes branches confondues</span></div>
         <p class="cc-note" id="cc-note" hidden>Chiffres provisoires, en cours de validation.</p>
-        <div><a class="btn btn-primary" href="#rendez-vous">Rejoindre nos clients</a></div>
+        <div><a class="btn btn-primary btn-amber" href="#rendez-vous">Rejoindre nos clients</a></div>
       </div>
       <div class="cc-list" id="cc-list"></div>
     </div>
@@ -910,7 +927,7 @@ html.calm{scroll-behavior:auto}
         </div>
         <div class="field"><label for="r-lieu">Bureau</label><select id="r-lieu" name="bureau"><option>Siège social, Abidjan (Cocody Saint-Jean)</option><option>Délégation régionale des Savanes, Korhogo</option><option>Délégation régionale du Worodougou, Kani</option><option>Rendez-vous par téléphone</option></select></div>
         <div class="field"><label for="r-msg">Précisez votre besoin (facultatif)</label><textarea id="r-msg" name="message"></textarea></div>
-        <button class="btn btn-primary" type="submit" style="justify-self:start">Demander mon rendez-vous</button>
+        <button class="btn btn-primary btn-amber" type="submit" style="justify-self:start">Demander mon rendez-vous</button>
         <p class="ok" hidden></p>
       </form>
       <div class="offices">
@@ -933,7 +950,7 @@ html.calm{scroll-behavior:auto}
       <div class="cta-copy">
         <h2 id="t-cta">Sécurisez votre lendemain, aujourd'hui</h2>
         <p>Commencez avec un plan d'assurance personnalisé qui répond à vos besoins et protège vos proches.</p>
-        <div><a class="btn btn-primary" href="#rendez-vous">Commencez dès maintenant</a></div>
+        <div><a class="btn btn-primary btn-amber" href="#rendez-vous">Commencez dès maintenant</a></div>
       </div>
       <img src="images/cta.png" alt="Une famille abritée sous un toit en carton" loading="lazy">
     </div>
@@ -974,7 +991,7 @@ html.calm{scroll-behavior:auto}
       <div class="ct">
         <h4>Nous joindre</h4>
         <div><b>Siège social</b>Cocody Saint-Jean, SICOGI, immeuble GOYA, escalier B, 4ᵉ étage, appartement 101, Abidjan, Côte d'Ivoire</div>
-        <div><b>Téléphone</b><a href="tel:+2252722382108">27 22 38 21 08</a> · <a href="tel:+2250757571313">07 57 57 13 13</a> · <a href="tel:+2250708303131">07 08 30 31 31</a></div>
+        <div><b>Téléphone</b><span class="tels"><a href="tel:+2252722382108">27 22 38 21 08</a><a href="tel:+2250757571313">07 57 57 13 13</a><a href="tel:+2250708303131">07 08 30 31 31</a></span></div>
         <div><b>E-mail</b><a href="mailto:assistante@naouraassurances.com">assistante@naouraassurances.com</a></div>
       </div>
     </div>
@@ -1028,20 +1045,20 @@ function ico(n){return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 
 /* ---------- Partenaires et clients ---------- */
 var PARTNERS=[
- {n:"SANLAM ALLIANZ",s:"Assurance",img:"images/p4.png"},
+ {n:"SanlamAllianz",s:"Assurance",img:"images/partners/sanlam-allianz.svg"},
  {n:"SUNU",s:"Assurances",img:"images/p3.png"},
  {n:"NSIA",s:"Assurances",img:"images/p1.png"},
  {n:"GNA - CI",s:"Assurances",img:"images/p6.png"},
- {n:"CORIS",s:"Assurances"},
- {n:"SIM",s:"Assurances"},
- {n:"LEADWAY",s:"Assurances"},
+ {n:"Coris Assurances",s:"Assurances",img:"images/partners/coris.png"},
+ {n:"SIM Assurances",s:"Assurances",img:"images/partners/sim.png"},
+ {n:"Leadway Assurance",s:"Assurances",img:"images/partners/leadway.png"},
  {n:"AMSA",s:"Assurances",img:"images/p5.png"},
- {n:"ATLANTA",s:"Assurances"},
- {n:"SAAR",s:"Assurance"},
- {n:"WAFA",s:"Assurances"},
- {n:"YAKO",s:"Africa"},
+ {n:"Atlanta Assurances",s:"Assurances",img:"images/partners/atlanta.png"},
+ {n:"SAAR Assurances",s:"Assurance",img:"images/partners/saar.png"},
+ {n:"Wafa Assurance",s:"Assurances",img:"images/partners/wafa.png"},
+ {n:"Yako Africa Assurances Vie",s:"Africa",img:"images/partners/yako.png"},
  {n:"LEADWAY VIE",s:"Assurance vie",img:"images/p2.jpg"},
- {n:"SIDAM",s:"Assurances"}
+ {n:"SIDAM",s:"Assurances",img:"images/partners/sidam.png"}
 ];
 var CLIENTS=["ANAH (ex SICOGI)","Conseil National des Droits de l'Homme (CNDH)","Cabinet Immobilier et de Prestation (CIP)","IRIBAT","SIRA BTP","BURET CE","TERUB CE","GEDES International","Cargill West Africa (MUTRAC-CI)","Nouveaux Distributeurs Associés (NDA)","AKYM Immobilier","AKYM Communication","Magic Business","SITELEC-CI",
  "Conseil Régional du Béré","Conseil Régional du Kabadougou","District Autonome Sassandra-Marahoué","Mairie de Daloa","Mairie de Korhogo","Mairie de Ferké","Mairie de Séguéla","Mairie d'Issia","Mairie de Sinfra","Mairie de Kani","Mairie de Djibrosso","Mairie d'Agboville"];
@@ -1080,7 +1097,7 @@ var FAMS={
 };
 function excerpt(p){if(p.s)return p.s;var t=p.d[0],m=t.match(/^.+?[.!?](\s|$)/),x=m?m[0].trim():t;if(x.length>170){x=x.slice(0,165).replace(/\s+\S*$/,"")+"…"}return x}
 function kicker(p){return FAML[p.fam]+(p.sub?" · Risques divers":"")}
-function visual(p,big){return '<div class="pc-vis v-'+p.fam+'">'+(p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'<span class="pc-big" aria-hidden="true">'+ico(p.ic)+'</span>')+'<span class="pc-tag">'+kicker(p)+'</span>'+(p.img?'':'<span class="pc-ic">'+ico(p.ic)+'</span>')+'</div>'}
+function visual(p,big){return '<div class="pc-vis v-'+p.fam+'">'+(p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'')+'<span class="pc-tag">'+kicker(p)+'</span>'+(p.img?'':'<span class="pc-ic" data-ic="'+p.id+'"><img src="images/produits/'+p.id+'.svg" alt="" width="112" height="112"></span>')+'</div>'}
 $("#pgrid").innerHTML=P.filter(function(p){return p.id}).map(function(p){
   return '<a class="pcard" href="#'+p.id+'" data-fam="'+p.fam+'" id="card-'+p.id+'">'+visual(p)+'<div class="pc-body"><h3>'+p.t+'</h3><p>'+excerpt(p)+'</p><span class="link-arrow">En savoir plus</span></div></a>';
 }).join("");
@@ -1098,7 +1115,7 @@ function openProd(id){
   var p=PROD[id];if(!p)return;
   pd.innerHTML='<button class="pd-x" type="button" aria-label="Fermer">×</button>'+visual(p)+'<div class="pd-body"><span class="eyebrow">'+kicker(p)+'</span><h2 id="pd-t">'+p.t+'</h2>'+p.d.map(function(x){return '<p>'+x+'</p>'}).join("")+
     (p.net?'<p class="netw"><b>Réseau de soins :</b> la liste des cliniques, pharmacies et laboratoires partenaires sera bientôt disponible ici. En attendant, contactez-nous pour connaître l\'établissement le plus proche de chez vous.</p>':'')+
-    '<div class="mini"><a class="btn btn-primary" href="#rendez-vous" data-prod="'+p.id+'">Demander un devis</a><a class="btn btn-ghost" href="#contact">Poser une question</a></div></div>';
+    '<div class="mini"><a class="btn btn-primary btn-amber" href="#rendez-vous" data-prod="'+p.id+'">Demander un devis</a><a class="btn btn-ghost" href="#contact">Poser une question</a></div></div>';
   if(!pd.open){if(pd.showModal)pd.showModal();else pd.setAttribute("open","")}
 }
 pd.addEventListener("click",function(e){if(e.target===pd||e.target.closest(".pd-x"))pd.close()});
@@ -1138,8 +1155,7 @@ var WHY=[
  {ic:"bolt",t:"Suivi rapide des sinistres",d:"Nous montons votre dossier et défendons vos intérêts auprès de la compagnie, jusqu'à l'indemnisation."},
  {ic:"award",t:"Expertise de confiance",d:"Plus de 8 ans d'expérience dans le courtage, avec un double agrément : courtier en assurances et santé."},
  {ic:"headset",t:"Une équipe joignable",d:"Un conseiller dédié au siège d'Abidjan et dans nos délégations de Korhogo et de Kani."},
- {ic:"handshake",t:"Primes négociées",d:"Nous mettons en concurrence 14 compagnies pour obtenir la meilleure couverture au meilleur prix."},
- {ic:"wallet",t:"Paiement adapté",d:"Plusieurs modalités de paiement des primes, adaptées à votre trésorerie."}
+ {ic:"handshake",t:"Primes négociées",d:"Nous mettons en concurrence 14 compagnies pour obtenir la meilleure couverture au meilleur prix."}
 ];
 var ring=$("#ring"),dots=$("#dots"),N=WHY.length,cur=0,timer=null;
 ring.innerHTML=WHY.map(function(w,i){return '<article class="c3d-card" role="group" aria-roledescription="diapositive" aria-label="'+(i+1)+' sur '+N+'"><span class="ic">'+ico(w.ic)+'</span><h3>'+w.t+'</h3><p>'+w.d+'</p></article>'}).join("");
@@ -1198,7 +1214,7 @@ var OFFICES=[
  {tag:"Délégation régionale des Savanes",t:"Korhogo",rows:[["Quartier","Aly Kader"],["Situation","Rez-de-chaussée de l'immeuble NAHOUO"],["Téléphone","07 00 11 00 54 / 07 57 57 13 13 / 07 08 30 31 31"]]},
  {tag:"Délégation régionale du Worodougou",t:"Kani",rows:[["Quartier","Lêyla"],["Situation","En face de l'esplanade réservée aux prières de l'Aïd"],["Téléphone","07 00 11 00 55 / 07 57 57 13 13 / 07 08 30 31 31"]]}
 ];
-$("#offices").innerHTML=OFFICES.map(function(o){return '<div class="office"><span class="tag">'+o.tag+'</span><h3>'+o.t+'</h3><dl>'+o.rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+(r[0]==="E-mail"?' <button class="copy" type="button" data-copy="'+r[1]+'">Copier</button>':'')+'</dd>'}).join("")+'</dl></div>'}).join("");
+$("#offices").innerHTML=OFFICES.map(function(o){return '<div class="office"><span class="tag">'+o.tag+'</span><h3>'+o.t+'</h3><dl>'+o.rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[0]==="Téléphone"?'<span class="tels">'+r[1].split(" / ").map(function(n){return '<a href="tel:+225'+n.replace(/\s/g,"")+'">'+n+'</a>'}).join("")+'</span>':r[1])+(r[0]==="E-mail"?' <button class="copy" type="button" data-copy="'+r[1]+'">Copier</button>':'')+'</dd>'}).join("")+'</dl></div>'}).join("");
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=b.getAttribute("data-copy");
   try{navigator.clipboard.writeText(v).then(function(){b.textContent="Copié"},function(){b.textContent=v})}catch(err){b.textContent=v}});
 
@@ -1303,7 +1319,7 @@ function route(){
   else if(/^q\d+$/.test(h)){var d=$("#"+h);if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},60)}}
   else window.scrollTo(0,0);
   if(view==="accueil")layout();
-  $(".cta").hidden=view==="accueil";
+  $(".cta").hidden=!(view==="accueil"||view==="contact");
   document.dispatchEvent(new CustomEvent("naoura:view",{detail:view}));
 }
 window.addEventListener("hashchange",route);
@@ -1482,6 +1498,39 @@ if(fine&&!reduce){
     c.addEventListener("pointerleave",function(){c.style.transform="";setTimeout(function(){c.classList.remove("tilt")},300)});
   });
 }
+})();
+
+/* Icônes produits en ligne : chargées dans la page pour animer leur trait */
+(function(){
+var cache={},NAVY=/^(#000051|rgb\(0,\s*0,\s*81\))$/i,WHITE=/^(#fff|#ffffff|white|rgb\(255,\s*255,\s*255\))$/i;
+function load(id){if(!cache[id])cache[id]=fetch("images/produits/"+id+".svg").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+ var d=new DOMParser().parseFromString(t,"image/svg+xml"),svg=d.documentElement,map={};
+ if(svg.nodeName!=="svg")throw 0;
+ Array.prototype.forEach.call(svg.querySelectorAll("style"),function(st){st.textContent.replace(/\.([\w-]+)\s*\{([^}]*)\}/g,function(m,c,body){var f=/fill:\s*([^;]+)/.exec(body);if(f)map[c]=f[1].trim()});st.remove()});
+ Array.prototype.forEach.call(svg.querySelectorAll("metadata,script,title,desc"),function(n){n.remove()});
+ var first=true;
+ Array.prototype.forEach.call(svg.querySelectorAll("path,polygon,circle,rect,ellipse,polyline,line,g"),function(n){
+  var c=n.getAttribute("class");if(c&&map[c]&&!n.getAttribute("fill"))n.setAttribute("fill",map[c]);n.removeAttribute("class");n.removeAttribute("id");
+  if(n.nodeName==="g")return;
+  var f=n.getAttribute("fill")||"";
+  if(first){first=false;if(WHITE.test(f)){n.remove();return}}
+  n.setAttribute("class",NAVY.test(f)?"l":"f");if(NAVY.test(f))n.setAttribute("pathLength","1");
+ });
+ var vb=(svg.getAttribute("viewBox")||"0 0 1024 1024").split(/[\s,]+/).map(Number);
+ svg.removeAttribute("width");svg.removeAttribute("height");svg.removeAttribute("id");svg.removeAttribute("style");
+ svg.setAttribute("aria-hidden","true");svg.setAttribute("style","--sw:"+(vb[2]*.011).toFixed(1));
+ return new XMLSerializer().serializeToString(svg);
+});return cache[id]}
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;
+ if(e.isIntersecting){s.classList.remove("go");void s.getBBox;requestAnimationFrame(function(){s.classList.add("go")})}
+ else if(!e.isIntersecting&&e.boundingClientRect.top>0){s.classList.remove("go")}
+})},{threshold:.5}):null;
+function hydrate(box,i){if(box.dataset.done)return;box.dataset.done="1";var id=box.dataset.ic,img=box.querySelector("img");
+ load(id).then(function(html){box.insertAdjacentHTML("beforeend",html);var s=box.lastElementChild;if(img)img.remove();
+  s.style.setProperty("--d",((i||0)%3*.18)+"s");s.classList.add("wait");if(io)io.observe(s);else s.classList.add("go")
+ }).catch(function(){})}
+function scan(){Array.prototype.forEach.call(document.querySelectorAll(".pc-ic[data-ic]:not([data-done])"),function(b,i){hydrate(b,i)})}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();
 </script>
 </body>
